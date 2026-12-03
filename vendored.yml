@@ -42,3 +42,17 @@ skills:
       skill_md: plugins/show-me/skills/show-me/SKILL.md
       files:
         LICENSE: LICENSE
+
+  - slug: no-ai-slop
+    name: No AI slop
+    tags: [writing, editing, ai-slop, voice]
+    author_handle: petergyang
+    author_name: Peter Yang
+    license: MIT
+    source:
+      repo: petergyang/no-ai-slop
+      commit: 000650b156983f5159695b441477f4e63b25dc85
+      skill_md: skills/no-ai-slop/SKILL.md
+      files:
+        LICENSE: LICENSE
+        skills/no-ai-slop/eval.md: eval.md
