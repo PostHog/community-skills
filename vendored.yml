@@ -1,0 +1,44 @@
+# Third-party skills vendored into skills/ from a pinned upstream commit.
+# Edit this file, then run `python scripts/vendor_skills.py`. Never edit a vendored skill by hand.
+# See CONTRIBUTING.md, "Vendored skills", for the fields.
+version: 1
+skills:
+  - slug: grill-me
+    name: Grill me
+    description: >
+      A relentless interview to sharpen a plan or design. Grills the user about a plan, decision,
+      or idea, one round of questions at a time, each with a recommended answer. Use when the user
+      wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+    tags: [planning, design, interview, productivity]
+    author_handle: mattpocock
+    author_name: Matt Pocock
+    license: MIT
+    note: >
+      Upstream, `grill-me` is a one-line entry point that calls the `grilling` skill. This entry
+      carries the `grilling` instructions so that it works when installed alone.
+    source:
+      repo: mattpocock/skills
+      commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+      version: "1.3.2"
+      skill_md: skills/productivity/grilling/SKILL.md
+      files:
+        LICENSE: LICENSE
+
+  - slug: show-me
+    name: Show me
+    description: >
+      Help the user understand the current topic visually with concise diagrams, code-shape
+      sketches, and focused HTML artifacts. Use when a user asks to be shown how something works,
+      such as logic, control flow, component structure, file layout, or a proposed change, and a
+      small visual would be clearer than prose.
+    tags: [visualization, diagrams, mermaid, code, html]
+    author_handle: humanlayer
+    author_name: HumanLayer
+    license: MIT
+    source:
+      repo: humanlayer/skills
+      commit: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
+      version: "1.0.1"
+      skill_md: plugins/show-me/skills/show-me/SKILL.md
+      files:
+        LICENSE: LICENSE

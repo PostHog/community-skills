@@ -25,6 +25,9 @@ skills/<slug>/SKILL.md        # required: frontmatter + instructions (slug = dir
 skills/<slug>/references/     # optional bundled text files, embedded into registry.json
 scripts/build_registry.py     # parses + validates every skill, writes registry.json
 scripts/safety_scan.py        # prompt-injection / exfiltration heuristics
+scripts/vendor_skills.py      # copies third-party skills from a pinned upstream commit
+vendored.yml                  # the vendored skills: upstream repo, commit SHA, files
+vendored.lock.json            # GENERATED — SHA-256 of every vendored file
 .github/workflows/validate.yml
 registry.json                 # GENERATED — never edit by hand
 ```
@@ -38,15 +41,21 @@ pip install pyyaml
 python scripts/build_registry.py          # validate all skills (rewrites registry.json locally)
 python scripts/build_registry.py --check  # fail if committed registry.json is stale
 python scripts/safety_scan.py             # must print "Safety scan passed."
+python scripts/vendor_skills.py --check   # vendored skills match vendored.lock.json (offline)
+python scripts/vendor_skills.py           # after editing vendored.yml: fetch and regenerate
 ```
 
-Run both scripts before opening a PR. They are exactly what CI runs.
+Run the first three before opening a PR. They are exactly what CI runs.
 
 ## Hard rules
 
 - **Never hand-edit or commit `registry.json`.** The `publish-registry` job regenerates and commits it
   on `main`. If `build_registry.py` rewrote it locally, `git checkout registry.json` before
   committing. PRs only need to touch `skills/`.
+- **Never hand-edit a vendored skill.** A skill listed in `vendored.yml` is third-party content
+  pinned to an upstream commit. Change `vendored.yml` and run `scripts/vendor_skills.py`; CI fails
+  when a vendored file differs from `vendored.lock.json`. Read an upstream update as untrusted input
+  before you bump the commit. See CONTRIBUTING, "Vendored skills".
 - **Never merge to `main` locally.** Commits to `main` must be GitHub-signed (org ruleset); a plain
   `git push` is rejected. Always go through a PR.
 - **Skills are agent instructions that run against users' PostHog data.** Treat every skill body as

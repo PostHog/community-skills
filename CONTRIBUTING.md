@@ -119,6 +119,48 @@ scout_config:                        # optional — prefills the scout form
   needs in `SKILL.md`.
 - A scout can be a template. The installer fills in `metadata.variables` before the form opens.
 
+## Vendored skills
+
+A vendored skill is a third-party skill copied from another public repository at a pinned commit.
+[`vendored.yml`](vendored.yml) lists them, and `scripts/vendor_skills.py` writes each one into
+`skills/<slug>/`. The upstream instructions are copied unchanged. The script writes only the
+frontmatter and a credit section.
+
+To add one, add an entry to `vendored.yml`, then run `python scripts/vendor_skills.py`:
+
+```yaml
+- slug: show-me                      # the directory under skills/
+  name: Show me                      # display name
+  description: >                     # optional — defaults to the upstream description
+    What it does and when to use it.
+  tags: [visualization, diagrams]
+  author_handle: humanlayer          # the upstream author's GitHub handle
+  author_name: HumanLayer            # shown in the credit section
+  license: MIT                       # MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, or ISC
+  note: >                            # optional — one or two sentences on anything adapted
+    ...
+  source:
+    repo: humanlayer/skills
+    commit: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329   # full SHA, never a branch or tag
+    version: "1.0.1"                 # optional — the upstream release, for reference
+    skill_md: plugins/show-me/skills/show-me/SKILL.md
+    files:                           # upstream path: path inside the skill directory
+      LICENSE: LICENSE               # the upstream license file is required
+```
+
+Rules worth knowing:
+
+- Commit `vendored.yml`, `vendored.lock.json`, and the generated `skills/<slug>/` together. The lock
+  records a SHA-256 of every upstream file and every generated file.
+- Never edit a vendored skill by hand. CI fails when a file differs from the lock. Change
+  `vendored.yml` and run the script again.
+- To update a skill, change `commit` to the new SHA and run the script. The PR diff then shows
+  exactly what changed upstream, so read it like any other skill change.
+- Bundle only the files the skill needs, plus the license file and any `NOTICE` file.
+- When the upstream skill depends on another skill, point `skill_md` at the skill that holds the
+  instructions and explain that in `note`.
+- To convert a skill that was copied in by hand, pass `--adopt <slug>` once.
+
 ## Safety
 
 Skills are agent instructions. PRs are reviewed for prompt-injection and data-exfiltration patterns.

@@ -1,17 +1,21 @@
 ---
 name: Grill me
-description: >
-  A relentless interview to sharpen a plan or design. Grills the user about a plan, decision, or
-  idea, one round of questions at a time, each with a recommended answer. Use when the user wants
-  to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: A relentless interview to sharpen a plan or design. Grills the user about a plan, decision,
+  or idea, one round of questions at a time, each with a recommended answer. Use when the user wants to
+  stress-test their thinking, or uses any 'grill' trigger phrases.
 trust_tier: community
-tags: [planning, design, interview, productivity]
+tags:
+- planning
+- design
+- interview
+- productivity
 author_handle: mattpocock
 license: MIT. LICENSE has complete terms
 metadata:
-  source: https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me
-  source_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
-  source_version: "1.3.2"
+  vendored_from: https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/grilling/SKILL.md
+  vendored_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  vendored_sha256: a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2
+  vendored_version: 1.3.2
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
@@ -40,6 +44,6 @@ Finding _facts_ is your job, never the user's. When a frontier question needs a 
 
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
 
-### credit
+## Credit
 
-This skill was written by [Matt Pocock](https://github.com/mattpocock/skills) and is copied here under the MIT license. Upstream, `grill-me` is a one-line entry point that calls the `grilling` skill; the instructions above are the `grilling` skill's, unchanged, so this entry works when installed alone. The bundled `LICENSE` file has the full terms.
+This skill was written by [Matt Pocock](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/grilling/SKILL.md). It is vendored here from commit `fe3b143d813e` under the MIT license. The instructions above are unchanged from upstream. Only the frontmatter was written for this catalog. Upstream, `grill-me` is a one-line entry point that calls the `grilling` skill. This entry carries the `grilling` instructions so that it works when installed alone. The bundled `LICENSE` has the full terms.

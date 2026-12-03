@@ -1,18 +1,23 @@
 ---
 name: Show me
-description: >
-  Help the user understand the current topic visually with concise diagrams, code-shape sketches,
-  and focused HTML artifacts. Use when a user asks to be shown how something works, such as logic,
-  control flow, component structure, file layout, or a proposed change, and a small visual would be
-  clearer than prose.
+description: Help the user understand the current topic visually with concise diagrams, code-shape sketches,
+  and focused HTML artifacts. Use when a user asks to be shown how something works, such as logic, control
+  flow, component structure, file layout, or a proposed change, and a small visual would be clearer than
+  prose.
 trust_tier: community
-tags: [visualization, diagrams, mermaid, code, html]
+tags:
+- visualization
+- diagrams
+- mermaid
+- code
+- html
 author_handle: humanlayer
 license: MIT. LICENSE has complete terms
 metadata:
-  source: https://github.com/humanlayer/skills/tree/main/plugins/show-me
-  source_commit: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
-  source_version: "1.0.1"
+  vendored_from: https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me/skills/show-me/SKILL.md
+  vendored_commit: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
+  vendored_sha256: 434a2346cc95e313b0d367d477dda2e23ba642dd2181757415a09500664af100
+  vendored_version: 1.0.1
 ---
 
 Help the user understand the current topic of conversation visually. Skip the preamble and keep prose brief. Pick the smallest view that makes the key point clear.
@@ -138,6 +143,6 @@ Place each visual next to the short text it supports. Keep only the calls, files
 
 You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
 
-### credit
+## Credit
 
-This skill was written by [HumanLayer](https://github.com/humanlayer/skills/tree/main/plugins/show-me) and is copied here unchanged under the MIT license. The bundled `LICENSE` file has the full terms.
+This skill was written by [HumanLayer](https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me/skills/show-me/SKILL.md). It is vendored here from commit `4d69d20f6e9b` under the MIT license. The instructions above are unchanged from upstream. Only the frontmatter was written for this catalog. The bundled `LICENSE` has the full terms.
