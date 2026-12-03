@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "grill-me": {
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "ec5dbb3841f1d110851c94884b43e8b494f320c31df07c962bf4e8746ab3d533"
+      },
+      "repo": "mattpocock/skills",
+      "upstream": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "skills/productivity/grilling/SKILL.md": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2"
+      }
+    },
+    "show-me": {
+      "commit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "files": {
+        "LICENSE": "5f13c18ea00ea5c1384f41745feeca774079164f7f59a92e4ac0899ad217b26f",
+        "SKILL.md": "b818ac3e6210e9319b2bbafbef2fcabb77b7b7c3797fc82def9cdc00ebe0d162"
+      },
+      "repo": "humanlayer/skills",
+      "upstream": {
+        "LICENSE": "5f13c18ea00ea5c1384f41745feeca774079164f7f59a92e4ac0899ad217b26f",
+        "plugins/show-me/skills/show-me/SKILL.md": "434a2346cc95e313b0d367d477dda2e23ba642dd2181757415a09500664af100"
+      }
+    }
+  },
+  "version": 1
+}
