@@ -64,9 +64,8 @@ skills:
     author_name: Julius Brussee
     license: Apache-2.0
     note: >
-      This is an unofficial copy, not endorsed by or affiliated with the Caveman project. "Caveman"
-      is a trademark of Julius Brussee. The skill refers to the upstream `ultracave`, `megacave` and
-      `caveman-compress` skills and to a status hook, which are not included here.
+      The skill refers to the upstream `ultracave`, `megacave` and `caveman-compress` skills and to
+      a status hook, which are not included here.
     source:
       repo: JuliusBrussee/caveman
       commit: 41d4d9afb04a62a4ced3285326998b44895493b1
