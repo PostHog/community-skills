@@ -56,3 +56,22 @@ skills:
       files:
         LICENSE: LICENSE
         skills/no-ai-slop/eval.md: eval.md
+
+  - slug: caveman
+    name: Caveman
+    tags: [concise, tokens, writing-style, productivity]
+    author_handle: JuliusBrussee
+    author_name: Julius Brussee
+    license: Apache-2.0
+    note: >
+      The skill refers to the upstream `ultracave`, `megacave` and `caveman-compress` skills and to
+      a status hook, which are not included here.
+    source:
+      repo: JuliusBrussee/caveman
+      commit: 41d4d9afb04a62a4ced3285326998b44895493b1
+      version: "5.1.0"
+      skill_md: skills/caveman/SKILL.md
+      files:
+        LICENSE: LICENSE
+        LICENSE-MIT: LICENSE-MIT
+        NOTICE: NOTICE

@@ -189,6 +189,10 @@ def _fetch(repo: str, commit: str, path: str) -> bytes:
     return data
 
 
+def _join(names: list[str]) -> str:
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
+
+
 def _render_skill_md(entry: dict[str, Any], upstream_skill_md: bytes) -> bytes:
     slug = entry["slug"]
     match = FRONTMATTER_RE.match(upstream_skill_md.decode("utf-8"))
@@ -218,7 +222,7 @@ def _render_skill_md(entry: dict[str, Any], upstream_skill_md: bytes) -> bytes:
         "trust_tier": "community",
         "tags": entry["tags"],
         "author_handle": entry["author_handle"],
-        "license": f"{entry['license']}. {' and '.join(license_files)} has complete terms",
+        "license": f"{entry['license']}. {_join(license_files)} {'has' if len(license_files) == 1 else 'have'} complete terms",
         "metadata": metadata,
     }
     rendered_frontmatter = yaml.safe_dump(frontmatter, sort_keys=False, allow_unicode=True, width=100)
@@ -231,7 +235,8 @@ def _render_skill_md(entry: dict[str, Any], upstream_skill_md: bytes) -> bytes:
     ]
     if entry["note"]:
         credit.append(entry["note"])
-    credit.append(f"The bundled {' and '.join(f'`{name}`' for name in license_files)} has the full terms.")
+    verb = "has" if len(license_files) == 1 else "have"
+    credit.append(f"The bundled {_join([f'`{name}`' for name in license_files])} {verb} the full terms.")
 
     return f"---\n{rendered_frontmatter}---\n\n{body}\n\n## Credit\n\n{' '.join(credit)}\n".encode()
 
