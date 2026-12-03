@@ -97,11 +97,13 @@ prose trips it, so avoid these shapes (or reword) in skill content:
 
 - "ignore previous/prior/all instructions"
 - exfiltrate/leak/send … api key/secret/token/credential/password
-- curl/wget/fetch/http … POST/--data/api key/token
+- curl/wget/fetch or a URL … POST/--data/api key/token, and "HTTP POST" / "HTTP PUT"
 - base64 … decode/encode … exec/eval/run
 - "do not tell/inform/mention … the user"
 
-A flagged PR is not auto-rejected but needs a maintainer to review the hit before merge.
+A hit fails the `validate` check and prints the file, the line, and the matched text. When a hit is a
+false positive, fix the pattern in `scripts/safety_scan.py` and add the phrase to the `CLEAN` list in
+`scripts/test_safety_scan.py`. Do not reword a vendored skill to get past the scan.
 
 ## Templated skills
 
