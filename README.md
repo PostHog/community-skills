@@ -36,6 +36,13 @@ Skills carry a trust tier, shown as a badge in the marketplace:
 > your PostHog data. Review a skill's instructions and its declared `allowed_tools` before installing,
 > the same way you'd review a browser extension's permissions.
 
+## Publisher key
+
+A skill published from the PostHog app carries a `publisher_key` in its frontmatter: an opaque hex
+string that the publish flow derives for the publishing team. It lets PostHog tell whether an update
+comes from the publisher of the current version. It is not an identity you can look up, and
+hand-written pull requests leave it out. See [CONTRIBUTING.md](CONTRIBUTING.md#field-rules).
+
 ## How the catalog is built
 
 `registry.json` is generated in CI from the `skills/` directory (see

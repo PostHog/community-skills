@@ -47,6 +47,11 @@ Markdown instructions for the agent go here…
   to users at install time as the skill's "permissions". Keep it minimal.
 - **`trust_tier`** is authoritative only when set by a maintainer during review. Default to
   `community`.
+- **`publisher_key`** is set by the in-app *Publish to community* flow, not by hand. It is an opaque
+  string of 8 to 64 lowercase hex characters that identifies the team that published the skill from
+  PostHog, so a later update can be matched to the publisher of the current version. It is not a
+  GitHub handle and carries no meaning outside that match. Leave it out of a hand-written pull
+  request; a skill without it builds with an empty `publisher_key`.
 
 ## Templated skills
 

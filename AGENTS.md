@@ -78,6 +78,7 @@ Run the first three before opening a PR. They are exactly what CI runs.
 | `trust_tier` | one of `official` / `verified` / `community`; default `community` |
 | `tags`, `allowed_tools` | must be YAML **lists** of strings — a bare scalar is rejected |
 | `metadata` | free-form map; `metadata.variables` makes the skill a template (see CONTRIBUTING) |
+| `publisher_key` | optional; a quoted string of 8–64 lowercase hex chars, `""` in `registry.json` when absent. Written by the in-app publish flow only — never add or backfill one by hand |
 | `kind` | `skill` (default) or `scout`; only a scout entry carries `kind` and `scout_config` in `registry.json` |
 | `scout_config` | scouts only; `run_interval_minutes` / `run_cron_schedule` / `emit` / `tags`, same bounds PostHog enforces (see CONTRIBUTING) |
 | Scout files | a `kind: scout` skill bundles no files — `SKILL.md` only |
@@ -88,7 +89,7 @@ Gotchas that differ from the upstream [agentskills.io](https://agentskills.io/sp
 - This repo's `name` is a human display name; the spec's kebab-case `name` is our directory slug.
 - Tool permissions are `allowed_tools` (underscore, YAML list of MCP tool domains like `query`,
   `docs-search`), not the spec's `allowed-tools` space-separated string.
-- `trust_tier`, `tags`, `author_handle` are marketplace-specific fields.
+- `trust_tier`, `tags`, `author_handle`, `publisher_key` are marketplace-specific fields.
 
 ## Safety scan — phrases that will fail CI
 

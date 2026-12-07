@@ -33,6 +33,9 @@ REGISTRY_PATH = ROOT / "registry.json"
 SLUG_PATTERN = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?$")
 VALID_TRUST_TIERS = {"official", "verified", "community"}
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n?(.*)$", re.DOTALL)
+# An opaque key for the team that published a skill from the PostHog app. The publish flow writes a
+# short hash; a longer one is accepted so that flow can widen it without a change here.
+PUBLISHER_KEY_PATTERN = re.compile(r"[0-9a-f]{8,64}")
 
 # Size caps. The whole catalog is shipped as a single registry.json that PostHog fetches hourly, so
 # keep individual skills small. These are intentionally generous for text instructions.
@@ -74,6 +77,23 @@ def _list_of_str(frontmatter: dict[str, Any], slug: str, field: str) -> list[str
         return []
     if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
         raise ValueError(f"{slug}: '{field}' must be a YAML list of strings")
+    return value
+
+
+def _publisher_key(frontmatter: dict[str, Any], slug: str) -> str:
+    """Return the skill's publisher key, or an empty string when it has none.
+
+    A hand-written pull request leaves the key out. Only a string is accepted: YAML reads an unquoted
+    all-digit value such as 01234567 as an integer, which loses its leading zero.
+    """
+    value = frontmatter.get("publisher_key")
+    if value is None:
+        return ""
+    # fullmatch, not match: `$` also matches before a trailing newline.
+    if not isinstance(value, str) or not PUBLISHER_KEY_PATTERN.fullmatch(value):
+        raise ValueError(
+            f"{slug}: 'publisher_key' must be a quoted string of 8 to 64 lowercase hex characters, got {value!r}"
+        )
     return value
 
 
@@ -227,6 +247,7 @@ def _parse_skill(skill_dir: Path) -> dict[str, Any]:
         "tags": _list_of_str(frontmatter, slug, "tags"),
         "trust_tier": trust_tier,
         "author_handle": str(frontmatter.get("author_handle", "")),
+        "publisher_key": _publisher_key(frontmatter, slug),
         "github_url": f"https://github.com/{REPO}/tree/{BRANCH}/skills/{slug}",
         # Provenance is the commit that PostHog fetches registry.json at, plus github_url. We do NOT
         # embed the live build commit here: it would change every commit and make the checked-in
