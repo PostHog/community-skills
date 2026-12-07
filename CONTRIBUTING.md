@@ -172,3 +172,17 @@ for the automated checks.
 
 A maintainer (see [CODEOWNERS](.github/CODEOWNERS)) reviews every PR. Once merged, CI regenerates
 `registry.json` and PostHog picks up the change on its next sync.
+
+Validation treats a new skill and a change to an existing skill the same way, so CI also compares
+the PR with its base branch (`scripts/skill_changes.py`) and posts one **Skill changes to review**
+comment on the PR. For each skill directory the PR touches, the comment says:
+
+- whether the skill already exists, and whether the PR changes it or deletes it,
+- which files the PR deletes from it,
+- whether `allowed_tools` was added, changed, or removed, with the old and the new value.
+  Installers' agents get these tools pre-approved, so read any change to them closely.
+
+The comment is edited, not posted again, on each push. A PR that only adds new skills and sets no
+`allowed_tools` gets no comment. A PR from a fork cannot comment, so its report is in the summary of
+the `skill-changes` job. To see the report before you open a PR, run
+`python scripts/skill_changes.py --base origin/main`.
