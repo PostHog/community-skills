@@ -1,4 +1,3 @@
 # All skill contributions require maintainer review before merge.
-# Replace with the appropriate PostHog team/handles.
-*           @PostHog/community-skills-maintainers
-/skills/    @PostHog/community-skills-maintainers
+*           @PostHog/team-context-and-mcp @PostHog/team-self-driving
+/skills/    @PostHog/team-context-and-mcp @PostHog/team-self-driving

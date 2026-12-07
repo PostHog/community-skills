@@ -26,6 +26,7 @@ skills/<slug>/references/     # optional bundled text files, embedded into regis
 scripts/build_registry.py     # parses + validates every skill, writes registry.json
 scripts/safety_scan.py        # prompt-injection / exfiltration heuristics
 scripts/vendor_skills.py      # copies third-party skills from a pinned upstream commit
+scripts/skill_changes.py      # PR report: changed/deleted existing skills, allowed_tools changes
 vendored.yml                  # the vendored skills: upstream repo, commit SHA, files
 vendored.lock.json            # GENERATED — SHA-256 of every vendored file
 .github/workflows/validate.yml
@@ -128,7 +129,10 @@ Bot PRs from `app/posthog-community-skills-publisher` (branch `community-skill/<
 users publishing from the PostHog app. Review them like any other contribution:
 
 1. Confirm CI is green (`validate`, plus the org security scanners).
-2. Read the whole diff. Check the safety rules above and that the content is general-purpose.
+2. Read the whole diff. Check the safety rules above and that the content is general-purpose. If the
+   PR has a **Skill changes to review** comment, it replaces, deletes, or changes the
+   `allowed_tools` of a skill: confirm the author should own that skill and that every new tool is
+   needed.
 3. Verify all URLs are public and the `author_handle` matches the PR body's attribution.
 4. Check the `description` actually says *when* to use the skill — that's what agents match on.
 5. Approve, squash-merge, delete the branch. Then confirm `publish-registry` pushed a
