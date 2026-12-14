@@ -75,3 +75,24 @@ skills:
         LICENSE: LICENSE
         LICENSE-MIT: LICENSE-MIT
         NOTICE: NOTICE
+
+  - slug: schema-markup
+    name: Schema Markup
+    description: >
+      Draft and validate proposed Schema.org JSON-LD inline for a single page.
+      Use when you need structured data grounded in the facts on the page.
+    tags: [seo, structured-data, json-ld]
+    author_handle: akii-technologies-ltd
+    author_name: Akii Technologies
+    license: MIT
+    note: >
+      For this one-page workflow, use an agent that can read the source page or
+      supplied file. The skill returns a draft inline. Writing to source requires
+      separate user approval.
+    source:
+      repo: akii-technologies-ltd/akii-seo-ai-search-optimizer
+      commit: 1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8
+      version: "3.0.4"
+      skill_md: skills/schema-markup/SKILL.md
+      files:
+        LICENSE: LICENSE

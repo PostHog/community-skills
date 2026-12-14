@@ -42,6 +42,18 @@
         "skills/no-ai-slop/eval.md": "8ad8d83ed1abe7fc054ad74966bfca64fc182bc71f59d701b24b962c39d11ad7"
       }
     },
+    "schema-markup": {
+      "commit": "1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8",
+      "files": {
+        "LICENSE": "2704d42c56c2cf030a46b2090049cc9b2ccddfdcc0299f5d2e2bb380ac3bfab5",
+        "SKILL.md": "1ac755d3fbd7d44aec915293a88e2b07b1eff75cac4ece90ef1a4b33e491e120"
+      },
+      "repo": "akii-technologies-ltd/akii-seo-ai-search-optimizer",
+      "upstream": {
+        "LICENSE": "2704d42c56c2cf030a46b2090049cc9b2ccddfdcc0299f5d2e2bb380ac3bfab5",
+        "skills/schema-markup/SKILL.md": "39569a331d33dbae0f6db2df9a467490402069f484339280f23cf39e1fa77d14"
+      }
+    },
     "show-me": {
       "commit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
       "files": {
